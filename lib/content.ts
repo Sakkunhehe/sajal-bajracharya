@@ -126,17 +126,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: "2022 — Present",
-    location: "Academic projects",
-    title: "Data Analysis Coursework",
-    company: "BCA, Trinity International College",
-    points: [
-      "Use SQL and Excel for data cleaning, analysis and reporting.",
-      "Complete academic projects involving visualization and database management.",
-      "Apply data-analysis skills to practical reporting scenarios.",
-    ],
-  },
-  {
     period: "May 2019 — Sep 2019",
     location: "Training",
     title: "Web Design Course",

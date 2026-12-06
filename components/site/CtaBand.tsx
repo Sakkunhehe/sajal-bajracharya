@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { EMAIL_URL } from "@/lib/site";
 
 export function CtaBand() {
@@ -28,9 +27,9 @@ export function CtaBand() {
             >
               Email me ↗
             </a>
-            <Link className="button" href="/cv">
+            <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>
               Download my CV ↓
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -6,7 +6,10 @@ import { PageHero } from "@/components/site/PageHero";
 import { PageShell } from "@/components/site/PageShell";
 import { caseStudies } from "@/lib/case-studies";
 import { buildMetadata } from "@/lib/metadata";
-import { collectionPageSchema } from "@/lib/structured-data";
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "SEO Projects & Case Studies",
@@ -15,11 +18,17 @@ export const metadata: Metadata = buildMetadata({
   path: "/work",
 });
 
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "SEO work", path: "/work" },
+];
+
 export default function WorkPage() {
   return (
     <PageShell current="work">
       <PageHero
         eyebrow="SEO work"
+        breadcrumbs={breadcrumbs}
         title={
           <>
             SEO projects
@@ -39,9 +48,9 @@ export default function WorkPage() {
         <Link className="button button--light" href="/#contact">
           Discuss an opportunity ↗
         </Link>
-        <Link className="button" href="/cv">
+        <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>
           Download my CV ↓
-        </Link>
+        </a>
       </PageHero>
 
       <section className="page-section page-section--light">
@@ -117,6 +126,7 @@ export default function WorkPage() {
                 path: `/work/${study.slug}`,
               })),
             }),
+            breadcrumbSchema(breadcrumbs),
           ],
         }}
       />

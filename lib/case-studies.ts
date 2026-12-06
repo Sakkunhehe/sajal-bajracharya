@@ -48,9 +48,9 @@ export const caseStudies: CaseStudy[] = [
     published: "2026-12-06",
     updated: "2026-12-06",
     objective:
-      "Improve the relevance, clarity and crawlability of client pages so they better match search intent, and give the team a repeatable workflow for future content.",
+      "Improve the relevance, clarity and crawlability of client pages so they better match search intent, and prioritise work using Search Console data.",
     context: [
-      "At Arksh Group in Kathmandu, I work across client websites at different stages of SEO maturity. Some have thin or outdated content, others have structural and technical issues that limit how well pages can be understood.",
+      "At Arksh Group in Kathmandu, I work across client websites. Content quality and technical setup vary between sites, which affects how quickly changes can be planned and made.",
       "Client names, URLs and performance data are withheld. This page documents the process, tools and decisions behind the work rather than publishing client results.",
     ],
     actions: [
@@ -99,11 +99,11 @@ export const caseStudies: CaseStudy[] = [
       "Content indicators: pages with a clear primary query, answered intent and a logical heading structure.",
     ],
     outcome: [
-      "A repeatable on-page checklist and clearer page-level priorities for the team. Optimization is ongoing as content and client requirements change.",
+      "The work is ongoing as content and client requirements change. Priorities are tracked per page and reviewed against Search Console data.",
       "Because client data is confidential, this page does not publish traffic, ranking, conversion or revenue figures.",
     ],
     nextSteps:
-      "Continue tightening keyword-to-page mapping, review declining pages quarterly, and document content briefs so new articles start with the right intent and internal links.",
+      "Continue tightening keyword-to-page mapping, review declining pages quarterly, and prepare content briefs so new articles start with the right intent and internal links.",
     limitations:
       "SEO outcomes depend on competition, site history, technical constraints and content resources. This page does not claim a specific ranking or traffic improvement.",
   },
@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
     published: "2026-12-06",
     updated: "2026-12-06",
     objective:
-      "Strengthen the local search foundations for businesses by making their name, address and phone details consistent, and by building a relevant, tracked backlink pipeline.",
+      "Strengthen the local search foundations for businesses by making their name, address and phone details consistent, and by building relevant backlink opportunities.",
     context: [
       "Local search results depend on clear business information, relevant citations and trustworthy references. For small businesses in Kathmandu, inconsistent listings and thin backlink profiles are common.",
       "Client names and live listing URLs are withheld. This page describes the workflow and the checks used, not specific ranking outcomes.",
@@ -132,27 +132,27 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Citation audit",
         detail:
-          "Inventoried existing business listings and checked name, address and phone number consistency across directories, maps and social profiles. Flagged duplicate and outdated entries.",
+          "Reviewed existing business listings and checked name, address and phone number consistency across directories, maps and social profiles.",
       },
       {
         title: "Directory and local listing submissions",
         detail:
-          "Submitted or corrected listings on relevant business directories and local platforms, using consistent categories and descriptions instead of repeating the same keyword-stuffed text everywhere.",
+          "Submitted business listings to relevant directories and local platforms, using consistent categories and descriptions instead of repeating the same keyword-stuffed text everywhere.",
       },
       {
         title: "Backlink research",
         detail:
-          "Reviewed competitor backlink profiles in Ubersuggest for relevant, realistic opportunities. Filtered out low-quality link networks and unrelated directories.",
+          "Used Ubersuggest and competitor research to identify relevant, realistic backlink opportunities, and filtered out low-quality directories and unrelated link networks.",
       },
       {
         title: "Outreach tracking",
         detail:
-          "Maintained a spreadsheet of targets, contact details, status, live URL and relevance notes so follow-up and reporting were not dependent on memory.",
+          "Kept target lists, contact status and relevance notes in Google Sheets so follow-up and reporting stayed consistent.",
       },
       {
         title: "Monitoring",
         detail:
-          "Checked Search Console performance and referral traffic after listings went live, and adjusted the priority list when a source did not send useful visits.",
+          "Checked Search Console performance after listings went live, and used the data to refine the priority list.",
       },
     ],
     tools: [
@@ -168,7 +168,7 @@ export const caseStudies: CaseStudy[] = [
       "Search indicators: impressions, clicks and queries in Google Search Console.",
     ],
     outcome: [
-      "A documented citation and backlink pipeline with consistent business details and a clearer view of which sources were worth pursuing.",
+      "Citation and backlink work is tracked so consistent business details and source quality can be reviewed.",
       "No ranking, traffic or revenue results are claimed because client data is confidential and local results vary by query and location.",
     ],
     nextSteps:

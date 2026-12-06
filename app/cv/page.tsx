@@ -6,7 +6,10 @@ import { PageHero } from "@/components/site/PageHero";
 import { PageShell } from "@/components/site/PageShell";
 import { education, profile, roles, skills } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
-import { webPageSchema } from "@/lib/structured-data";
+import {
+  breadcrumbSchema,
+  profilePageSchema,
+} from "@/lib/structured-data";
 import {
   EMAIL,
   EMAIL_URL,
@@ -24,11 +27,17 @@ export const metadata: Metadata = buildMetadata({
 const experience = roles.filter((role) => role.title !== "Web Design Course");
 const training = roles.find((role) => role.title === "Web Design Course");
 
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "CV", path: "/cv" },
+];
+
 export default function CvPage() {
   return (
     <PageShell current="cv">
       <PageHero
         eyebrow="Curriculum vitae"
+        breadcrumbs={breadcrumbs}
         title={
           <>
             Sajal
@@ -190,12 +199,13 @@ export default function CvPage() {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            webPageSchema({
+            profilePageSchema({
               name: "Curriculum Vitae — Sajal Bajracharya",
               description:
                 "CV of Sajal Bajracharya, Junior SEO Executive in Kathmandu, Nepal.",
               path: "/cv",
             }),
+            breadcrumbSchema(breadcrumbs),
           ],
         }}
       />

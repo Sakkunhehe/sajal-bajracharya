@@ -328,11 +328,11 @@ export function Portfolio() {
           <div className="shell hero-grid">
             <div className="hero-copy">
               <div className="availability">Kathmandu, Nepal · Open to SEO opportunities</div>
-              <h1 id="hero-title">Sajal <span>Bajracharya</span><span className="sr-only"> — Junior SEO Executive in Kathmandu, Nepal</span></h1>
+              <h1 id="hero-title">Sajal <span>Bajracharya</span></h1>
               <p className="hero-lead">I&apos;m a <strong>Junior SEO Executive in Kathmandu, Nepal</strong>, working across keyword research, on-page SEO, technical SEO and content optimization — with a graphic design background for visual communication.</p>
               <div className="hero-actions">
                 <Link className="button button--light" href="/work">View SEO work ↗</Link>
-                <Link className="button" href="/cv">Download my CV ↓</Link>
+                <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a>
               </div>
               <div className="hero-note" aria-label="Primary disciplines"><span>01 / SEO</span><span>02 / Design</span><span>03 / Data</span></div>
             </div>
@@ -426,7 +426,7 @@ export function Portfolio() {
           <span className="section-sweep" aria-hidden="true" />
           <div className="shell contact-grid">
             <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let&apos;s build something <span>useful.</span></h2></div>
-            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I also take on graphic design work.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL} target="_blank" rel="noreferrer">Discuss an opportunity ↗</a><Link className="button" href="/cv">Download my CV ↓</Link><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL} target="_blank" rel="noreferrer">{EMAIL}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
+            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I&apos;m also open to roles that combine SEO with graphic design.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL} target="_blank" rel="noreferrer">Discuss an opportunity ↗</a><a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL} target="_blank" rel="noreferrer">{EMAIL}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
           </div>
         </section>
       </main>

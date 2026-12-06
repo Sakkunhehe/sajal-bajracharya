@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
-import { SITE_URL } from "@/lib/site";
+import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 
 const changeFrequency = "monthly" as const;
 
@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...pages.map((page) => ({
-      url: `${SITE_URL}${page.path === "/" ? "/" : page.path}`,
-      lastModified: new Date("2026-12-06"),
+      url: `${SITE_URL}${page.path === "/" ? "" : page.path}`,
+      lastModified: new Date(CONTENT_UPDATED),
       changeFrequency,
       priority: page.priority,
     })),

@@ -6,21 +6,30 @@ import { PageHero } from "@/components/site/PageHero";
 import { PageShell } from "@/components/site/PageShell";
 import { designAreas } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
-import { collectionPageSchema } from "@/lib/structured-data";
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+} from "@/lib/structured-data";
 import { EMAIL_URL } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Graphic Design Portfolio",
   description:
-    "Graphic design portfolio of Sajal Bajracharya, Kathmandu-based designer and Junior SEO Executive. Banners, social graphics and product visuals.",
+    "Graphic design portfolio of Sajal Bajracharya, Junior SEO Executive in Kathmandu with a graphic design background. Banners, social graphics and product visuals.",
   path: "/design",
 });
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Design", path: "/design" },
+];
 
 export default function DesignPage() {
   return (
     <PageShell current="design">
       <PageHero
         eyebrow="Graphic design"
+        breadcrumbs={breadcrumbs}
         title={
           <>
             Graphic design
@@ -31,7 +40,7 @@ export default function DesignPage() {
         lead="Visual communication for e-commerce, social media and brand touchpoints — designed in Kathmandu, Nepal, with a search-aware approach to titles, alt text and page clarity."
         meta={
           <>
-            <span>Graphic Designer</span>
+            <span>Graphic design background</span>
             <span>Kathmandu, Nepal</span>
             <span>Canva · Photoshop · PicsArt</span>
           </>
@@ -54,9 +63,10 @@ export default function DesignPage() {
         <div className="shell">
           <h2 className="page-heading">Design practice</h2>
           <p className="page-intro">
-            I work on repeatable, brand-consistent visuals for e-commerce and
-            social channels. The focus is clarity: readable offers, a clear
-            hierarchy and graphics that still work at small sizes.
+            My design work focuses on repeatable, brand-consistent visuals for
+            e-commerce and social channels. The focus is clarity: readable
+            offers, a clear hierarchy and graphics that still work at small
+            sizes.
           </p>
 
           <div className="design-grid">
@@ -101,7 +111,7 @@ export default function DesignPage() {
               <span className="tag">PicsArt</span>
             </div>
           </div>
-          <aside className="design-note">
+          <div className="design-note">
             <h3>About the gallery</h3>
             <p>
               Client campaign visuals and source files are not published here
@@ -116,7 +126,7 @@ export default function DesignPage() {
             >
               Request samples ↗
             </a>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -146,9 +156,9 @@ export default function DesignPage() {
               <Link className="button button--light" href="/work">
                 SEO case studies ↗
               </Link>
-              <Link className="button" href="/cv">
+              <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>
                 Download my CV ↓
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -163,13 +173,11 @@ export default function DesignPage() {
             collectionPageSchema({
               name: "Graphic Design Portfolio",
               description:
-                "Graphic design portfolio of Sajal Bajracharya, a Kathmandu-based designer working on promotional banners, social media graphics, product listing visuals and brand consistency.",
+                "Graphic design portfolio of Sajal Bajracharya, Junior SEO Executive in Kathmandu with a graphic design background. Promotional banners, social media graphics, product listing visuals and brand consistency.",
               path: "/design",
-              items: designAreas.map((area) => ({
-                name: area.title,
-                path: "/design",
-              })),
+              items: [],
             }),
+            breadcrumbSchema(breadcrumbs),
           ],
         }}
       />

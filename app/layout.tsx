@@ -14,8 +14,10 @@ import {
 import "./globals.css";
 
 const googleVerification =
+  process.env.GOOGLE_SITE_VERIFICATION ??
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification =
+  process.env.BING_SITE_VERIFICATION ??
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {

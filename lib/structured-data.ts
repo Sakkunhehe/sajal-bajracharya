@@ -1,11 +1,12 @@
 import type { CaseStudy } from "./case-studies";
 import {
   COLLEGE,
+  CONTENT_UPDATED,
   CURRENT_EMPLOYER,
   EMAIL,
   JOB_TITLE,
-  LINKEDIN_URL,
   LOCATION,
+  PROFILE_URLS,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -21,7 +22,14 @@ export const personSchema = {
   "@id": PERSON_ID,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  image: absoluteUrl("/sajal-bajracharya.jpeg"),
+  mainEntityOfPage: { "@id": `${SITE_URL}/#webpage` },
+  image: {
+    "@type": "ImageObject",
+    url: absoluteUrl("/sajal-bajracharya.jpeg"),
+    width: 960,
+    height: 1280,
+    caption: `${SITE_NAME}, ${JOB_TITLE} in ${LOCATION.label}`,
+  },
   jobTitle: JOB_TITLE,
   email: EMAIL,
   description: SITE_DESCRIPTION,
@@ -38,7 +46,16 @@ export const personSchema = {
     "@type": "CollegeOrUniversity",
     name: COLLEGE,
   },
-  sameAs: [LINKEDIN_URL],
+  hasOccupation: {
+    "@type": "Occupation",
+    name: JOB_TITLE,
+    occupationLocation: {
+      "@type": "City",
+      name: LOCATION.city,
+    },
+  },
+  knowsLanguage: ["English", "Nepali"],
+  sameAs: [...PROFILE_URLS],
   knowsAbout: [
     "SEO",
     "Search engine optimization",
@@ -73,16 +90,25 @@ export const websiteSchema = {
   publisher: { "@id": PERSON_ID },
 };
 
-export function profilePageSchema() {
+export function profilePageSchema({
+  path = "/",
+  name = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+}: {
+  path?: string;
+  name?: string;
+  description?: string;
+} = {}) {
   return {
     "@type": "ProfilePage",
-    "@id": `${SITE_URL}/#webpage`,
-    url: `${SITE_URL}/`,
-    name: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
     mainEntity: { "@id": PERSON_ID },
+    dateModified: CONTENT_UPDATED,
     inLanguage: "en",
   };
 }
@@ -138,15 +164,18 @@ export function collectionPageSchema({
     description,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: items.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.name,
-        url: absoluteUrl(item.path),
-      })),
-    },
+    mainEntity:
+      items.length > 0
+        ? {
+            "@type": "ItemList",
+            itemListElement: items.map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              url: absoluteUrl(item.path),
+            })),
+          }
+        : undefined,
     inLanguage: "en",
   };
 }
@@ -168,6 +197,7 @@ export function webPageSchema({
     description,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
+    dateModified: CONTENT_UPDATED,
     inLanguage: "en",
   };
 }

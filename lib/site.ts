@@ -21,17 +21,22 @@ export const LOCATION = {
 
 export const EMAIL = "bajracharyasajal@gmail.com";
 export const EMAIL_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
-export const MAILTO_URL = `mailto:${EMAIL}`;
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/sajal-bajracharya-0099492b3/";
+
+/**
+ * External profiles that identify the same person.
+ * Add every profile you own (GitHub, Instagram, Facebook, X, etc.) here so the
+ * Person structured data can connect them to this site. Only add profiles that
+ * link back to this site or use the same name, photo and job title.
+ */
+export const PROFILE_URLS = [LINKEDIN_URL];
 
 export const CURRENT_EMPLOYER = "Arksh Group Pvt. Ltd.";
 export const COLLEGE = "Trinity International College";
 
 /** Single source of truth for content freshness. Update when page copy or case studies change. */
 export const CONTENT_UPDATED = "2026-12-06";
-
-export const OG_IMAGE_PATH = "/opengraph-image";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, `${SITE_URL}/`).toString();
