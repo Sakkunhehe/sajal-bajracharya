@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "/", priority: 1 },
     { path: "/work", priority: 0.9 },
+    { path: "/insights", priority: 0.8 },
     { path: "/design", priority: 0.8 },
     { path: "/cv", priority: 0.7 },
   ];

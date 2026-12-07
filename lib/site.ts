@@ -36,7 +36,7 @@ export const CURRENT_EMPLOYER = "Arksh Group Pvt. Ltd.";
 export const COLLEGE = "Trinity International College";
 
 /** Single source of truth for content freshness. Update when page copy or case studies change. */
-export const CONTENT_UPDATED = "2026-12-06";
+export const CONTENT_UPDATED = "2026-12-07";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, `${SITE_URL}/`).toString();
@@ -45,6 +45,7 @@ export function absoluteUrl(path = "/") {
 export const navLinks = [
   { label: "Case studies", href: "/work" },
   { label: "Experience", href: "/#experience" },
+  { label: "Insights", href: "/insights" },
   { label: "Design", href: "/design" },
   { label: "CV", href: "/cv" },
 ] as const;
