@@ -45,7 +45,7 @@ export function absoluteUrl(path = "/") {
 export const navLinks = [
   { label: "Case studies", href: "/work" },
   { label: "Experience", href: "/#experience" },
-  { label: "Insights", href: "/insights" },
+  { label: "Guides", href: "/guides" },
   { label: "Design", href: "/design" },
   { label: "CV", href: "/cv" },
 ] as const;

@@ -11,15 +11,15 @@ import {
 } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
-  title: "SEO, GEO & AEO Insights",
+  title: "SEO Guides | SEO, GEO & AEO",
   description:
-    "Practical insights on SEO, GEO and AEO by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal — covering search intent, technical SEO, content quality, and visibility in AI answers.",
-  path: "/insights",
+    "SEO guides by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal. Practical guides on SEO, GEO, AEO, local search, technical SEO and content optimization.",
+  path: "/guides",
 });
 
 const breadcrumbs = [
   { name: "Home", path: "/" },
-  { name: "Insights", path: "/insights" },
+  { name: "Guides", path: "/guides" },
 ];
 
 const topics = [
@@ -80,20 +80,20 @@ const principles = [
   },
 ] as const;
 
-export default function InsightsPage() {
+export default function GuidesPage() {
   return (
-    <PageShell current="insights">
+    <PageShell current="guides">
       <PageHero
-        eyebrow="Insights"
+        eyebrow="Guides"
         breadcrumbs={breadcrumbs}
         title={
           <>
-            SEO, GEO
+            SEO notes,
             <br />
-            &amp; AEO.
+            made useful.
           </>
         }
-        lead="Practical notes on how search visibility works today — from classic SEO to answer engines and AI-generated results. Written from the perspective of a Junior SEO Executive in Kathmandu, Nepal."
+        lead="Practical writing on SEO, local search, technical foundations, content, and the shift toward AEO and GEO — from a Junior SEO Executive in Kathmandu, Nepal."
         meta={
           <>
             <span>SEO</span>
@@ -218,10 +218,10 @@ export default function InsightsPage() {
           "@context": "https://schema.org",
           "@graph": [
             webPageSchema({
-              name: "SEO, GEO & AEO Insights",
+              name: "SEO Guides | SEO, GEO & AEO",
               description:
-                "Practical insights on SEO, GEO and AEO by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal.",
-              path: "/insights",
+                "SEO guides by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal. Practical guides on SEO, GEO, AEO, local search and content optimization.",
+              path: "/guides",
             }),
             breadcrumbSchema(breadcrumbs),
           ],

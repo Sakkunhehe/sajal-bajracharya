@@ -520,7 +520,7 @@ export function Portfolio() {
           <nav className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links" aria-label="Main navigation">
             <Link href="/work" onClick={closeMenu}>Case studies</Link>
             <a href="#experience" onClick={closeMenu}>Experience</a>
-            <Link href="/insights" onClick={closeMenu}>Insights</Link>
+            <Link href="/guides" onClick={closeMenu}>Guides</Link>
             <Link href="/design" onClick={closeMenu}>Design</Link>
             <Link href="/cv" onClick={closeMenu}>CV</Link>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk ↗</a>
@@ -636,7 +636,7 @@ export function Portfolio() {
         </section>
       </main>
 
-      <footer><div className="shell footer-inner"><span>© 2026 Sajal Bajracharya</span><nav className="footer-links" aria-label="Footer"><Link href="/work">SEO work</Link><Link href="/insights">Insights</Link><Link href="/design">Design</Link><Link href="/cv">CV</Link><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></div></footer>
+      <footer><div className="shell footer-inner"><span>© 2026 Sajal Bajracharya</span><nav className="footer-links" aria-label="Footer"><Link href="/work">SEO work</Link><Link href="/guides">Guides</Link><Link href="/design">Design</Link><Link href="/cv">CV</Link><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></div></footer>
 
       <aside className={`social-dock ${socialOpen ? "open" : ""}`} aria-label="Social links" ref={socialRef}>
         <div className="social-links" id="social-links">
