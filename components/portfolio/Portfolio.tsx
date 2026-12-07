@@ -18,6 +18,12 @@ import {
 import { EMAIL, EMAIL_URL, LINKEDIN_URL } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+// The intro splash should play once per full page load, not every time the
+// homepage remounts during client-side navigation. A module-level flag resets
+// on reload but survives route changes.
+let introPlayedThisSession = false;
 
 function TickerGroup() {
   return (
@@ -54,8 +60,24 @@ export function Portfolio() {
 
   useEffect(() => {
     const fallback = window.setTimeout(() => {
+      const root = rootRef.current;
+      if (!root) return;
       const loader =
-        rootRef.current?.querySelector<HTMLElement>(".site-loader");
+        root.querySelector<HTMLElement>(".site-loader");
+      // Safety net: if the intro timeline never completed, make sure no hero
+      // content is left hidden behind inline GSAP styles.
+      if (document.body.classList.contains("is-loading")) {
+        root
+          .querySelectorAll<HTMLElement>(
+            ".brand-mark, .hero h1, .hero h1 span, .hero-copy > *, .portrait-frame, .portrait-ring, .portrait-label",
+          )
+          .forEach((el) => {
+            el.style.removeProperty("visibility");
+            el.style.removeProperty("opacity");
+            el.style.removeProperty("transform");
+            el.style.removeProperty("clip-path");
+          });
+      }
       if (loader) loader.style.display = "none";
       document.body.classList.remove("is-loading");
     }, 4500);
@@ -68,52 +90,99 @@ export function Portfolio() {
       if (!root) return;
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const skipIntro = reducedMotion || introPlayedThisSession;
       const loader = root.querySelector<HTMLElement>(".site-loader");
       const loaderMark = root.querySelector<HTMLElement>(".loader-mark");
       const brandMark = root.querySelector<HTMLElement>(".brand-mark");
-      const header = root.querySelector<HTMLElement>(".site-header");
+
+      let cancelled = false;
+      let refreshTimer = 0;
+      const scheduleRefresh = () => {
+        if (cancelled) return;
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => {
+          if (!cancelled) ScrollTrigger.refresh();
+        }, 120);
+      };
+      const onWindowLoad = () => scheduleRefresh();
+      window.addEventListener("load", onWindowLoad);
+      void document.fonts?.ready.then(scheduleRefresh);
 
       gsap.set(".progress", { scaleX: 0, transformOrigin: "left center" });
       gsap.to(".progress", {
         scaleX: 1,
         ease: "none",
-        scrollTrigger: { start: 0, end: "max", scrub: 0.15 },
+        scrollTrigger: { start: 0, end: "max", scrub: 0.2, invalidateOnRefresh: true },
       });
 
-      if (reducedMotion) {
-        gsap.set(loader, { display: "none" });
+      if (skipIntro) {
+        if (loader) gsap.set(loader, { display: "none" });
         document.body.classList.remove("is-loading");
-      } else if (loader && loaderMark && brandMark && header) {
+      } else if (loader && loaderMark && brandMark) {
         document.body.classList.add("is-loading");
-        gsap.set(header, { autoAlpha: 0, yPercent: -100 });
         gsap.set(brandMark, { autoAlpha: 0 });
+        gsap.set(".hero-copy > *:not(h1)", { autoAlpha: 0, y: 22 });
+        gsap.set(".hero h1", { autoAlpha: 0, y: 26, clipPath: "inset(0 0 100% 0)" });
+        gsap.set(".hero h1 span", { autoAlpha: 0, y: 20 });
+        gsap.set(".portrait-frame", { autoAlpha: 0, y: 28, scale: 0.97 });
+        gsap.set(".portrait-ring", { autoAlpha: 0, rotate: -16, scale: 0.72 });
+        gsap.set(".portrait-label", { autoAlpha: 0, y: 14, rotate: -7 });
+
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro
-          .fromTo(loaderMark, { clipPath: "inset(100% 0 0)", rotate: -12, scale: 0.82 }, { clipPath: "inset(0% 0 0)", rotate: -5, scale: 1, duration: 0.7 })
-          .from(".loader-name", { autoAlpha: 0, y: 12, duration: 0.45 }, 0.35)
-          .fromTo(".loader-line-fill", { scaleX: 0 }, { scaleX: 1, transformOrigin: "left", duration: 0.85, ease: "power2.inOut" }, 0.45)
-          .to(header, { autoAlpha: 1, yPercent: 0, duration: 0.55 }, 1.1)
+          .fromTo(
+            loaderMark,
+            { clipPath: "inset(100% 0 0)", rotate: -12, scale: 0.82 },
+            { clipPath: "inset(0% 0 0)", rotate: -5, scale: 1, duration: 0.65 },
+          )
+          .fromTo(".loader-name", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.25)
+          .fromTo(
+            ".loader-line-fill",
+            { scaleX: 0, transformOrigin: "left center" },
+            { scaleX: 1, duration: 0.8, ease: "power2.inOut" },
+            0.3,
+          )
+          .to(
+            ".hero h1",
+            { autoAlpha: 1, y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.9, ease: "power4.out" },
+            1.0,
+          )
+          .to(".hero h1 span", { autoAlpha: 1, y: 0, duration: 0.75, ease: "power3.out" }, 1.18)
+          .to(".hero-copy > *:not(h1)", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.7 }, 1.1)
+          .to(".portrait-frame", { autoAlpha: 1, y: 0, scale: 1, duration: 0.85 }, 1.15)
+          .to(".portrait-ring", { autoAlpha: 1, rotate: 0, scale: 1, duration: 0.7 }, 1.2)
+          .to(".portrait-label", { autoAlpha: 1, y: 0, rotate: -2, duration: 0.5 }, 1.55)
           .add(() => {
             const source = loaderMark.getBoundingClientRect();
             const target = brandMark.getBoundingClientRect();
-            gsap.to(loader, { backgroundColor: "rgba(16,16,16,0)", duration: 0.55 });
+            const dx = target.left + target.width / 2 - (source.left + source.width / 2);
+            const dy = target.top + target.height / 2 - (source.top + source.height / 2);
+            const scale = brandMark.offsetWidth / loaderMark.offsetWidth || 1;
+            const brandStyles = window.getComputedStyle(brandMark);
+            const brandFontSize = Number.parseFloat(brandStyles.fontSize) || 10;
+            const brandLetterSpacing = Number.parseFloat(brandStyles.letterSpacing) || 0;
+
+            loaderMark.classList.add("is-flying");
+            gsap.to(loader, { backgroundColor: "rgba(16,16,16,0)", duration: 0.65, ease: "power2.inOut" });
+            gsap.to(".loader-name, .loader-line", { autoAlpha: 0, duration: 0.25, ease: "power1.out" });
             gsap.to(loaderMark, {
-              x: target.left - source.left,
-              y: target.top - source.top,
-              scale: target.width / source.width,
+              x: dx,
+              y: dy,
+              scale,
+              rotate: -5,
+              fontSize: brandFontSize / scale,
+              letterSpacing: brandLetterSpacing / scale,
               duration: 0.85,
               ease: "power4.inOut",
               onComplete: () => {
+                introPlayedThisSession = true;
                 gsap.set(brandMark, { autoAlpha: 1 });
                 gsap.set(loader, { display: "none" });
                 document.body.classList.remove("is-loading");
+                scheduleRefresh();
               },
             });
-          }, 1.15)
-          .from(".hero-copy > *", { autoAlpha: 0, y: 28, stagger: 0.09, duration: 0.7 }, 1.35)
-          .from(".portrait-frame", { autoAlpha: 0, y: 36, rotate: 2, scale: 0.96, duration: 0.9 }, 1.45)
-          .from(".portrait-label", { autoAlpha: 0, y: 18, rotate: -7, duration: 0.55 }, 1.85)
-          .from(".portrait-ring", { autoAlpha: 0, rotate: -25, scale: 0.65, duration: 0.8 }, 1.65);
+          }, 1.35);
       }
 
       const motionMedia = gsap.matchMedia();
@@ -121,140 +190,269 @@ export function Portfolio() {
       if (!reducedMotion) {
         motionMedia.add(
           {
-            isDesktop: "(min-width: 901px)",
-            isTablet: "(min-width: 701px) and (max-width: 900px)",
             isMobile: "(max-width: 700px)",
             canHover: "(hover: hover) and (pointer: fine)",
           },
           (context) => {
-            const { isDesktop, isTablet, isMobile, canHover } = context.conditions as {
-              isDesktop: boolean;
-              isTablet: boolean;
+            const { isMobile, canHover } = context.conditions as {
               isMobile: boolean;
               canHover: boolean;
             };
-            const xDistance = isDesktop ? 92 : isTablet ? 42 : 0;
-            const yDistance = isDesktop ? 42 : isTablet ? 30 : 22;
-            const duration = isDesktop ? 0.92 : isTablet ? 0.78 : 0.64;
-            const stagger = isDesktop ? 0.12 : isTablet ? 0.09 : 0.06;
-            const sectionStart = isMobile ? "top 92%" : isTablet ? "top 88%" : "top 84%";
+            const distance = isMobile ? 18 : 30;
+            const duration = isMobile ? 0.65 : 0.85;
+            const stagger = isMobile ? 0.06 : 0.1;
+            const sectionStart = isMobile ? "top 92%" : "top 88%";
             const cardStart = isMobile ? "top 94%" : "top 90%";
-            const blur = isDesktop ? "blur(10px)" : isTablet ? "blur(5px)" : "blur(0px)";
+
             const tickerGroup = root.querySelector<HTMLElement>(".ticker-group");
-            const tickerDuration = Math.max(18, (tickerGroup?.offsetWidth ?? window.innerWidth) / 68);
+            const tickerDuration = Math.max(22, (tickerGroup?.offsetWidth ?? window.innerWidth) / 60);
             const tickerAnimation = gsap.to(".ticker-track", {
               xPercent: -50,
               duration: tickerDuration,
               ease: "none",
               repeat: -1,
             });
+            // Pause the infinite ticker while it is offscreen to avoid burning
+            // frames during the rest of the page.
+            const tickerElement = root.querySelector<HTMLElement>(".ticker");
+            const tickerObserver =
+              tickerElement && typeof IntersectionObserver !== "undefined"
+                ? new IntersectionObserver(
+                    ([entry]) => {
+                      if (entry.isIntersecting) tickerAnimation.play();
+                      else tickerAnimation.pause();
+                    },
+                    { rootMargin: "120px 0px" },
+                  )
+                : null;
+            if (tickerElement && tickerObserver) tickerObserver.observe(tickerElement);
 
             gsap.to(".portrait-ring", {
-              x: isMobile ? -3 : -6,
-              y: isMobile ? 3 : 6,
-              rotate: isMobile ? 3 : 6,
-              duration: isMobile ? 5 : 4,
+              x: isMobile ? -3 : -5,
+              y: isMobile ? 3 : 5,
+              duration: 5,
               yoyo: true,
               repeat: -1,
               ease: "sine.inOut",
             });
 
             gsap.to(".hero-copy", {
-              yPercent: isMobile ? -2 : -7,
+              yPercent: isMobile ? -2 : -6,
               ease: "none",
-              scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: isMobile ? 0.4 : 0.8 },
+              scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
             });
             gsap.to(".portrait-wrap", {
-              yPercent: isMobile ? -3 : -9,
+              yPercent: isMobile ? -3 : -8,
               ease: "none",
-              scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: isMobile ? 0.4 : 0.8 },
+              scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
             });
 
             gsap.utils.toArray<HTMLElement>(".motion-section").forEach((section) => {
               const sweep = section.querySelector<HTMLElement>(".section-sweep");
-              if (sweep) {
-                gsap.fromTo(sweep, { xPercent: -115, autoAlpha: 0 }, {
-                  xPercent: 115,
-                  autoAlpha: isMobile ? 0.42 : 0.75,
-                  duration: isMobile ? 0.75 : 1.15,
-                  ease: "power4.out",
-                  scrollTrigger: { trigger: section, start: sectionStart, once: true },
-                });
-              }
+              if (!sweep) return;
+              gsap
+                .timeline({
+                  scrollTrigger: {
+                    trigger: section,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 0.6,
+                    invalidateOnRefresh: true,
+                  },
+                })
+                .fromTo(
+                  sweep,
+                  { xPercent: -125, opacity: 0 },
+                  {
+                    xPercent: -10,
+                    opacity: isMobile ? 0.28 : 0.5,
+                    ease: "none",
+                    duration: 0.55,
+                  },
+                )
+                .to(sweep, { xPercent: 125, opacity: 0, ease: "none", duration: 0.45 });
             });
 
             gsap.utils.toArray<HTMLElement>(".motion-section .section-head").forEach((heading) => {
-              gsap.from(heading.children, {
-                y: yDistance,
-                autoAlpha: 0,
-                rotate: isDesktop ? 1.5 : 0,
-                filter: blur,
-                stagger,
-                duration,
-                ease: "power4.out",
+              const eyebrow = heading.querySelector<HTMLElement>(".eyebrow");
+              const title = heading.querySelector<HTMLElement>(".section-title");
+              const intro = heading.querySelector<HTMLElement>(".section-intro");
+              const timeline = gsap.timeline({
+                defaults: { ease: "power3.out" },
                 scrollTrigger: { trigger: heading, start: sectionStart, once: true },
+              });
+              if (eyebrow) timeline.from(eyebrow, { autoAlpha: 0, y: 12, duration: duration * 0.55 }, 0);
+              if (title) timeline.from(title, { autoAlpha: 0, y: distance, duration, ease: "power4.out" }, 0.06);
+              if (intro) timeline.from(intro, { autoAlpha: 0, y: distance, duration: duration * 0.9 }, 0.16);
+            });
+
+            gsap.from("#about .about-aside", {
+              y: distance,
+              autoAlpha: 0,
+              duration,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#about", start: sectionStart, once: true },
+            });
+            gsap.from("#about .about-copy", {
+              y: distance * 1.2,
+              autoAlpha: 0,
+              duration: duration + 0.05,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#about", start: sectionStart, once: true },
+            });
+            gsap.from("#about .principle", {
+              y: distance,
+              autoAlpha: 0,
+              stagger,
+              duration: duration * 0.8,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#about .principles", start: cardStart, once: true },
+            });
+
+            gsap.utils.toArray<HTMLElement>("#work .project").forEach((project) => {
+              gsap.from(project, {
+                y: distance,
+                autoAlpha: 0,
+                duration,
+                ease: "power3.out",
+                scrollTrigger: { trigger: project, start: cardStart, once: true },
+              });
+              gsap.from(project.querySelectorAll(".tag"), {
+                y: isMobile ? 8 : 12,
+                scale: 0.94,
+                stagger: stagger * 0.6,
+                duration: duration * 0.6,
+                delay: 0.08,
+                ease: "power2.out",
+                scrollTrigger: { trigger: project, start: cardStart, once: true },
               });
             });
 
-            gsap.from("#about .about-aside", { x: -xDistance, y: isMobile ? yDistance : 0, autoAlpha: 0, rotate: isDesktop ? -2 : 0, filter: blur, duration, ease: "power4.out", scrollTrigger: { trigger: "#about", start: sectionStart, once: true } });
-            gsap.from("#about .about-copy", { x: xDistance, y: yDistance, autoAlpha: 0, rotate: isDesktop ? 1.5 : 0, filter: blur, duration: duration + 0.05, ease: "power4.out", scrollTrigger: { trigger: "#about", start: sectionStart, once: true } });
-            gsap.from("#about .principle", { y: yDistance, autoAlpha: 0, rotate: isDesktop ? 3 : 0, scale: isMobile ? 0.96 : 0.9, stagger, duration: duration * 0.75, ease: "back.out(1.6)", scrollTrigger: { trigger: "#about .principles", start: cardStart, once: true } });
-
-            gsap.utils.toArray<HTMLElement>("#work .project").forEach((project, index) => {
-              gsap.from(project, { x: xDistance ? (index % 2 ? xDistance : -xDistance) : 0, y: yDistance, autoAlpha: 0, rotate: isDesktop ? (index % 2 ? 2.5 : -2.5) : 0, filter: blur, duration, ease: "power4.out", scrollTrigger: { trigger: project, start: cardStart, once: true } });
-              gsap.from(project.querySelectorAll(".tag"), { y: isMobile ? 8 : 12, autoAlpha: 0, scale: isMobile ? 0.92 : 0.75, stagger: stagger * 0.6, duration: duration * 0.5, ease: "back.out(1.6)", scrollTrigger: { trigger: project, start: cardStart, once: true } });
+            gsap.utils.toArray<HTMLElement>("#experience .role").forEach((role) => {
+              gsap.from(role, {
+                y: distance,
+                autoAlpha: 0,
+                duration,
+                ease: "power3.out",
+                scrollTrigger: { trigger: role, start: cardStart, once: true },
+              });
+              gsap.from(role.querySelectorAll("li"), {
+                y: isMobile ? 8 : 12,
+                stagger: stagger * 0.6,
+                duration: duration * 0.55,
+                delay: 0.08,
+                ease: "power2.out",
+                scrollTrigger: { trigger: role, start: cardStart, once: true },
+              });
             });
 
-            gsap.utils.toArray<HTMLElement>("#experience .role").forEach((role, index) => {
-              gsap.from(role, { x: xDistance ? (index % 2 ? xDistance * 0.85 : -xDistance * 0.85) : 0, y: yDistance, autoAlpha: 0, skewX: isDesktop ? (index % 2 ? 3 : -3) : 0, filter: blur, duration, ease: "power4.out", scrollTrigger: { trigger: role, start: cardStart, once: true } });
-              gsap.from(role.querySelectorAll("li"), { y: isMobile ? 8 : 14, autoAlpha: 0, stagger: stagger * 0.65, duration: duration * 0.55, scrollTrigger: { trigger: role, start: cardStart, once: true } });
+            gsap.from("#education .education-intro", {
+              y: distance,
+              autoAlpha: 0,
+              duration,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#education", start: sectionStart, once: true },
             });
-
-            gsap.from("#education .education-intro", { x: -xDistance, y: yDistance, autoAlpha: 0, rotate: isDesktop ? -2 : 0, filter: blur, duration, ease: "power4.out", scrollTrigger: { trigger: "#education", start: sectionStart, once: true } });
             gsap.utils.toArray<HTMLElement>("#education .education-card").forEach((card, index) => {
-              gsap.from(card, { x: xDistance * 0.7, y: yDistance, autoAlpha: 0, rotateY: isDesktop ? -18 : isTablet ? -8 : 0, rotateZ: isDesktop ? (index % 2 ? -4 : 5) : 0, scale: isMobile ? 0.97 : 0.92, transformPerspective: 1100, duration: duration + 0.05, ease: "power4.out", scrollTrigger: { trigger: card, start: cardStart, once: true } });
+              gsap.from(card, {
+                y: distance * 1.2,
+                autoAlpha: 0,
+                rotate: isMobile ? 0 : index % 2 ? -0.8 : 0.8,
+                scale: 0.98,
+                duration: duration + 0.05,
+                ease: "power3.out",
+                scrollTrigger: { trigger: card, start: cardStart, once: true },
+              });
             });
 
-            gsap.from("#skills .skills-grid", { clipPath: isMobile ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)", duration, ease: "power3.inOut", scrollTrigger: { trigger: "#skills .skills-grid", start: cardStart, once: true } });
-            gsap.from("#skills .skill-card", { y: yDistance * 1.35, autoAlpha: 0, rotateX: isDesktop ? -24 : isTablet ? -10 : 0, scale: isMobile ? 0.97 : 0.9, transformPerspective: 1000, stagger, duration, ease: "power4.out", scrollTrigger: { trigger: "#skills .skills-grid", start: cardStart, once: true } });
+            gsap.from("#skills .skill-card", {
+              y: distance * 1.2,
+              autoAlpha: 0,
+              stagger,
+              duration,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#skills .skills-grid", start: cardStart, once: true },
+            });
+            gsap.from("#skills .skill-card li", {
+              y: 6,
+              stagger: 0.025,
+              duration: 0.35,
+              delay: 0.12,
+              ease: "power2.out",
+              scrollTrigger: { trigger: "#skills .skills-grid", start: cardStart, once: true },
+            });
 
-            gsap.from("#contact .contact-grid", { y: isMobile ? yDistance : 0, autoAlpha: 0, scale: isMobile ? 0.97 : 0.88, rotate: isDesktop ? -2 : 0, filter: blur, duration: duration + 0.05, ease: "power4.out", scrollTrigger: { trigger: "#contact", start: sectionStart, once: true } });
-            gsap.from("#contact .button", { y: isMobile ? 10 : 20, autoAlpha: 0, scale: isMobile ? 0.94 : 0.78, rotate: isDesktop ? -5 : 0, stagger, duration: duration * 0.65, ease: "back.out(1.6)", scrollTrigger: { trigger: "#contact .contact-actions", start: cardStart, once: true } });
-            gsap.from(".footer-inner > *", { y: 18, autoAlpha: 0, stagger: stagger, duration: duration * 0.7, ease: "power3.out", scrollTrigger: { trigger: "footer", start: "top 96%", once: true } });
+            gsap.from("#contact .contact-grid", {
+              y: distance,
+              autoAlpha: 0,
+              duration,
+              ease: "power3.out",
+              scrollTrigger: { trigger: "#contact", start: sectionStart, once: true },
+            });
+            gsap.from("#contact .button", {
+              y: 12,
+              autoAlpha: 0,
+              scale: 0.96,
+              stagger,
+              duration: duration * 0.6,
+              ease: "back.out(2)",
+              scrollTrigger: { trigger: "#contact .contact-actions", start: cardStart, once: true },
+            });
+            gsap.from(".footer-inner > *", {
+              y: 14,
+              autoAlpha: 0,
+              stagger,
+              duration: duration * 0.6,
+              ease: "power2.out",
+              scrollTrigger: { trigger: "footer", start: "top 96%", once: true },
+            });
 
             const portrait = root.querySelector<HTMLElement>(".portrait-wrap");
             const portraitFrame = portrait?.querySelector<HTMLElement>(".portrait-frame");
             const portraitImage = portrait?.querySelector<HTMLElement>("img");
             const portraitLabel = portrait?.querySelector<HTMLElement>(".portrait-label");
             const portraitShine = portrait?.querySelector<HTMLElement>(".portrait-shine");
+            let detachPortrait = () => {};
 
             if (canHover && portrait && portraitFrame && portraitImage && portraitLabel && portraitShine) {
-              gsap.set(portraitFrame, { transformPerspective: 1000, transformOrigin: "center center" });
-              const frameX = gsap.quickTo(portraitFrame, "rotationX", { duration: 0.55, ease: "power3.out" });
-              const frameY = gsap.quickTo(portraitFrame, "rotationY", { duration: 0.55, ease: "power3.out" });
-              const imageX = gsap.quickTo(portraitImage, "xPercent", { duration: 0.75, ease: "power3.out" });
-              const imageY = gsap.quickTo(portraitImage, "yPercent", { duration: 0.75, ease: "power3.out" });
-              const imageScale = gsap.quickTo(portraitImage, "scale", { duration: 0.75, ease: "power3.out" });
+              gsap.set(portraitFrame, { transformPerspective: 900, transformOrigin: "center center" });
+              const frameX = gsap.quickTo(portraitFrame, "rotationX", { duration: 0.6, ease: "power3.out" });
+              const frameY = gsap.quickTo(portraitFrame, "rotationY", { duration: 0.6, ease: "power3.out" });
+              const imageX = gsap.quickTo(portraitImage, "xPercent", { duration: 0.8, ease: "power3.out" });
+              const imageY = gsap.quickTo(portraitImage, "yPercent", { duration: 0.8, ease: "power3.out" });
+              const imageScale = gsap.quickTo(portraitImage, "scale", { duration: 0.8, ease: "power3.out" });
               const labelX = gsap.quickTo(portraitLabel, "x", { duration: 0.6, ease: "power3.out" });
               const labelY = gsap.quickTo(portraitLabel, "y", { duration: 0.6, ease: "power3.out" });
-              const shineX = gsap.quickTo(portraitShine, "xPercent", { duration: 0.35, ease: "power2.out" });
-              const shineY = gsap.quickTo(portraitShine, "yPercent", { duration: 0.35, ease: "power2.out" });
-              const shineOpacity = gsap.quickTo(portraitShine, "opacity", { duration: 0.25, ease: "power2.out" });
+              const shineX = gsap.quickTo(portraitShine, "xPercent", { duration: 0.4, ease: "power2.out" });
+              const shineY = gsap.quickTo(portraitShine, "yPercent", { duration: 0.4, ease: "power2.out" });
+              const shineOpacity = gsap.quickTo(portraitShine, "opacity", { duration: 0.3, ease: "power2.out" });
 
               const movePortrait = (event: PointerEvent) => {
                 const bounds = portrait.getBoundingClientRect();
                 const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
                 const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-                frameX(vertical * -9);
-                frameY(horizontal * 11);
-                imageX(horizontal * -3.5);
-                imageY(vertical * -3.5);
+                frameX(vertical * -7);
+                frameY(horizontal * 9);
+                imageX(horizontal * -3);
+                imageY(vertical * -3);
                 imageScale(1.34);
-                labelX(horizontal * 14);
-                labelY(vertical * 9);
-                shineX(horizontal * 34);
-                shineY(vertical * 34);
-                shineOpacity(0.7);
+                labelX(horizontal * 12);
+                labelY(vertical * 8);
+                shineX(horizontal * 30);
+                shineY(vertical * 30);
+                shineOpacity(0.6);
               };
               const resetPortrait = () => {
                 frameX(0);
@@ -270,20 +468,26 @@ export function Portfolio() {
               portrait.addEventListener("pointermove", movePortrait);
               portrait.addEventListener("pointerleave", resetPortrait);
 
-              return () => {
-                tickerAnimation.kill();
+              detachPortrait = () => {
                 portrait.removeEventListener("pointermove", movePortrait);
                 portrait.removeEventListener("pointerleave", resetPortrait);
               };
             }
 
-            return () => tickerAnimation.kill();
+            return () => {
+              tickerObserver?.disconnect();
+              tickerAnimation.kill();
+              detachPortrait();
+            };
           },
         );
       }
 
-      ScrollTrigger.refresh();
+      scheduleRefresh();
       return () => {
+        cancelled = true;
+        window.removeEventListener("load", onWindowLoad);
+        window.clearTimeout(refreshTimer);
         motionMedia.revert();
         document.body.classList.remove("is-loading");
       };
@@ -334,9 +538,9 @@ export function Portfolio() {
                 <Link className="button button--light" href="/work">View SEO work ↗</Link>
                 <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a>
               </div>
-              <div className="hero-note" aria-label="Primary disciplines"><span>01 / SEO</span><span>02 / Design</span><span>03 / Data</span></div>
+              <div className="hero-note" role="group" aria-label="Primary disciplines"><span>01 / SEO</span><span>02 / Design</span><span>03 / Data</span></div>
             </div>
-            <div className="portrait-wrap" aria-label="Portrait of Sajal Bajracharya">
+            <div className="portrait-wrap" role="group" aria-label="Portrait of Sajal Bajracharya">
               <span className="portrait-ring" aria-hidden="true" />
               <div className="portrait-frame">
                 <Image src={portrait} alt="Sajal Bajracharya seated beside a window" fill loading="eager" fetchPriority="high" placeholder="blur" sizes="(max-width: 1072px) 100vw, 32rem" />
