@@ -36,7 +36,7 @@ export const CURRENT_EMPLOYER = "Arksh Group Pvt. Ltd.";
 export const COLLEGE = "Trinity International College";
 
 /** Single source of truth for content freshness. Update when page copy or case studies change. */
-export const CONTENT_UPDATED = "2026-12-07";
+export const CONTENT_UPDATED = "2026-12-08";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, `${SITE_URL}/`).toString();

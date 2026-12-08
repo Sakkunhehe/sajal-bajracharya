@@ -1,4 +1,5 @@
 import type { CaseStudy } from "./case-studies";
+import type { Guide } from "./guides";
 import {
   COLLEGE,
   CONTENT_UPDATED,
@@ -141,6 +142,26 @@ export function articleSchema(study: CaseStudy) {
     image: absoluteUrl("/opengraph-image"),
     articleSection: "SEO",
     keywords: study.focus.join(", "),
+    inLanguage: "en",
+  };
+}
+
+export function guideArticleSchema(guide: Guide) {
+  const url = absoluteUrl(`/guides/${guide.slug}`);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: guide.metaDescription,
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    isPartOf: { "@id": `${absoluteUrl("/guides")}#webpage` },
+    image: absoluteUrl("/opengraph-image"),
+    articleSection: guide.category,
+    keywords: ["SEO", guide.category, "guide", guide.shortTitle].join(", "),
     inLanguage: "en",
   };
 }

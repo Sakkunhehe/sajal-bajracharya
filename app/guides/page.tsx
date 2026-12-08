@@ -4,16 +4,17 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { PageShell } from "@/components/site/PageShell";
+import { guides } from "@/lib/guides";
 import { buildMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
-  webPageSchema,
+  collectionPageSchema,
 } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
-  title: "SEO Guides | SEO, GEO & AEO",
+  title: "SEO Guides | Practical SEO & Design Articles",
   description:
-    "SEO guides by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal. Practical guides on SEO, GEO, AEO, local search, technical SEO and content optimization.",
+    "Practical guides by Sajal Bajracharya on keyword research, on-page SEO, technical SEO audits, Google Search Console, local SEO, and visual communication for digital content.",
   path: "/guides",
 });
 
@@ -22,63 +23,8 @@ const breadcrumbs = [
   { name: "Guides", path: "/guides" },
 ];
 
-const topics = [
-  {
-    label: "01 / SEO",
-    title: "Search Engine Optimization",
-    copy: "SEO helps the right pages appear when people search. It starts with intent and keyword research, then connects content, on-page structure, technical health and internal links so search engines can understand a page and people can use it.",
-    points: [
-      "Keyword & intent research",
-      "On-page optimization",
-      "Technical SEO checks",
-      "Internal linking",
-      "Search Console monitoring",
-    ],
-  },
-  {
-    label: "02 / AEO",
-    title: "Answer Engine Optimization",
-    copy: "AEO focuses on making content easy to extract as a direct answer. Clear questions, concise definitions, structured headings and factual copy help search features and answer surfaces understand what a page is saying.",
-    points: [
-      "Clear question-led structure",
-      "Concise, factual answers",
-      "Useful headings & lists",
-      "Schema where it matches content",
-      "People-first clarity",
-    ],
-  },
-  {
-    label: "03 / GEO",
-    title: "Generative Engine Optimization",
-    copy: "GEO is about being understandable and credible in AI-generated answers. It builds on good SEO: accurate information, clear entity signals, helpful content, and pages that demonstrate real experience and context.",
-    points: [
-      "Entity & brand clarity",
-      "Accurate, sourced claims",
-      "Topical depth",
-      "Helpful original context",
-      "Trust and consistency",
-    ],
-  },
-] as const;
-
-const principles = [
-  {
-    title: "Start with intent",
-    copy: "A keyword matters because of the problem behind it. The page should answer that need clearly.",
-  },
-  {
-    title: "Make pages easy to read",
-    copy: "Good structure helps users first: descriptive titles, logical headings, useful links and fast, accessible layouts.",
-  },
-  {
-    title: "Fix the technical basics",
-    copy: "Crawlability, indexing, metadata, performance and mobile usability decide whether good content can be found.",
-  },
-  {
-    title: "Measure and improve",
-    copy: "Search Console data, audits and content reviews show what to improve next. SEO is ongoing, not a one-time task.",
-  },
-] as const;
+const seoGuides = guides.filter((guide) => guide.primary);
+const designGuides = guides.filter((guide) => !guide.primary);
 
 export default function GuidesPage() {
   return (
@@ -88,17 +34,16 @@ export default function GuidesPage() {
         breadcrumbs={breadcrumbs}
         title={
           <>
-            SEO notes,
+            Practical guides
             <br />
-            made useful.
+            for SEO &amp; content.
           </>
         }
-        lead="Practical writing on SEO, local search, technical foundations, content, and the shift toward AEO and GEO — from a Junior SEO Executive in Kathmandu, Nepal."
+        lead="Original, practical articles on SEO fundamentals, technical checks, local search, and clear visual communication. Written to be useful, accurate, and easy to apply."
         meta={
           <>
-            <span>SEO</span>
-            <span>AEO</span>
-            <span>GEO</span>
+            <span>{guides.length} guides</span>
+            <span>SEO focus</span>
             <span>Kathmandu, Nepal</span>
           </>
         }
@@ -113,26 +58,46 @@ export default function GuidesPage() {
 
       <section className="page-section page-section--light">
         <div className="shell">
-          <h2 className="page-heading">How search visibility is changing</h2>
-          <p className="page-intro">
-            People still use search engines, but they also get answers through
-            featured snippets, voice results and AI-generated summaries. The
-            foundation stays the same: useful, trustworthy, well-structured
-            content backed by solid technical SEO.
-          </p>
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">SEO guides</p>
+              <h2 className="page-heading">
+                Learn the
+                <br />
+                fundamentals.
+              </h2>
+            </div>
+            <p className="page-intro">
+              These five guides cover the core areas of practical SEO: keyword
+              research, on-page optimization, technical audits, Google Search
+              Console, and local SEO with ethical link building.
+            </p>
+          </div>
 
-          <div className="design-grid">
-            {topics.map((topic) => (
-              <article className="design-card" key={topic.title}>
-                <small>{topic.label}</small>
-                <h3>{topic.title}</h3>
-                <p>{topic.copy}</p>
-                <ul>
-                  {topic.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
+          <div className="case-list">
+            {seoGuides.map((guide, index) => (
+              <Link
+                className="case-card"
+                href={`/guides/${guide.slug}`}
+                key={guide.slug}
+              >
+                <span className="case-no">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="case-card-head">
+                  <h3>{guide.shortTitle}</h3>
+                  <p className="case-card-meta">
+                    {guide.category} · {guide.readMinutes} min read
+                  </p>
+                </div>
+                <div className="case-card-body">
+                  <p>{guide.summary}</p>
+                  <div className="tags">
+                    <span className="tag">{guide.category}</span>
+                    <span className="tag">Practical guide</span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -142,71 +107,61 @@ export default function GuidesPage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Practical principles</p>
+              <p className="eyebrow">Design guide</p>
               <h2 className="page-heading">
-                What good
+                Design that
                 <br />
-                SEO looks like.
+                supports content.
               </h2>
             </div>
             <p className="page-intro">
-              No shortcuts — just clear priorities. These are the principles I
-              use when working on keyword research, on-page SEO, technical
-              checks, content optimization and reporting.
+              A secondary guide on visual communication — how clear design helps
+              digital content, branding, and user understanding.
             </p>
           </div>
 
-          <div className="design-grid">
-            {principles.map((item) => (
-              <article className="design-card" key={item.title}>
-                <small>Practice</small>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
+          <div className="case-list">
+            {designGuides.map((guide, index) => (
+              <Link
+                className="case-card"
+                href={`/guides/${guide.slug}`}
+                key={guide.slug}
+              >
+                <span className="case-no">
+                  {String(seoGuides.length + index + 1).padStart(2, "0")}
+                </span>
+                <div className="case-card-head">
+                  <h3>{guide.shortTitle}</h3>
+                  <p className="case-card-meta">
+                    {guide.category} · {guide.readMinutes} min read
+                  </p>
+                </div>
+                <div className="case-card-body">
+                  <p>{guide.summary}</p>
+                  <div className="tags">
+                    <span className="tag">{guide.category}</span>
+                    <span className="tag">Visual communication</span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
 
           <div className="callout">
             <strong>A note on rankings.</strong> Search visibility depends on
             many factors — content quality, technical health, competition,
-            location, and how search systems crawl and evaluate pages over time.
-            Good SEO improves the signals, but no ethical SEO can guarantee a
-            #1 position for every query.
+            location, and how search systems evaluate pages over time. Good SEO
+            improves the signals, but no ethical SEO can guarantee a #1 position
+            for every query.
           </div>
-        </div>
-      </section>
 
-      <section className="page-section page-section--blue">
-        <div className="shell design-seo">
-          <div>
-            <p className="eyebrow">Local context</p>
-            <h2 className="page-heading">
-              Junior SEO
-              <br />
-              Executive in Nepal.
-            </h2>
-          </div>
-          <div>
-            <p>
-              I&apos;m Sajal Bajracharya, a Junior SEO Executive based in
-              Kathmandu, Nepal. My work focuses on practical SEO: keyword
-              research, on-page and technical SEO, content optimization, local
-              SEO and Search Console reporting.
-            </p>
-            <p>
-              This portfolio documents that process through real work areas and
-              case studies. If you&apos;re looking for an SEO professional in
-              Nepal who cares about clear structure, useful content and
-              measurable improvement, you can view my work or get in touch.
-            </p>
-            <div className="section-links">
-              <Link className="button button--light" href="/work">
-                SEO case studies ↗
-              </Link>
-              <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>
-                Download my CV ↓
-              </a>
-            </div>
+          <div className="section-links">
+            <Link className="button button--light" href="/work">
+              SEO case studies ↗
+            </Link>
+            <Link className="button" href="/design">
+              Design portfolio ↗
+            </Link>
           </div>
         </div>
       </section>
@@ -217,11 +172,15 @@ export default function GuidesPage() {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            webPageSchema({
-              name: "SEO Guides | SEO, GEO & AEO",
+            collectionPageSchema({
+              name: "SEO Guides | Practical SEO & Design Articles",
               description:
-                "SEO guides by Sajal Bajracharya, a Junior SEO Executive in Kathmandu, Nepal. Practical guides on SEO, GEO, AEO, local search and content optimization.",
+                "Practical guides by Sajal Bajracharya on keyword research, on-page SEO, technical SEO audits, Google Search Console, local SEO, and visual communication.",
               path: "/guides",
+              items: guides.map((guide) => ({
+                name: guide.shortTitle,
+                path: `/guides/${guide.slug}`,
+              })),
             }),
             breadcrumbSchema(breadcrumbs),
           ],
