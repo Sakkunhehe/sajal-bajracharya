@@ -19,12 +19,7 @@ export function CtaBand() {
             the role, team or project.
           </p>
           <div className="contact-actions">
-            <a
-              className="button button--light"
-              href={EMAIL_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="button button--light" href={EMAIL_URL}>
               Email me ↗
             </a>
             <a

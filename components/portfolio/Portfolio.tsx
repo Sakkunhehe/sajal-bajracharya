@@ -549,8 +549,8 @@ export function Portfolio() {
               <h1 id="hero-title">Sajal <span>Bajracharya</span></h1>
               <p className="hero-lead">I&apos;m a <strong>Junior SEO Executive in Kathmandu, Nepal</strong>, working across keyword research, on-page SEO, technical SEO and content optimization — with a graphic design background for visual communication.</p>
               <div className="hero-actions">
-                <Link className="button button--light" href="/work">View SEO work ↗</Link>
-                <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a>
+                <Link className="button button--light" href="/work">Explore my SEO work ↗</Link>
+                <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download CV ↓</a>
               </div>
               <div className="hero-note" role="group" aria-label="Primary disciplines"><span>01 / SEO</span><span>02 / Design</span><span>03 / Data</span></div>
             </div>
@@ -644,7 +644,7 @@ export function Portfolio() {
           <span className="section-sweep" aria-hidden="true" />
           <div className="shell contact-grid">
             <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let&apos;s build something <span>useful.</span></h2></div>
-            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I&apos;m also open to roles that combine SEO with graphic design.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL} target="_blank" rel="noreferrer">Discuss an opportunity ↗</a><a className="button" href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">WhatsApp ↗</a><a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL} target="_blank" rel="noreferrer">{EMAIL}</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">{WHATSAPP_NUMBER}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
+            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I&apos;m also open to roles that combine SEO with graphic design.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL}>Discuss an opportunity ↗</a><a className="button" href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">WhatsApp ↗</a><a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL}>{EMAIL}</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">{WHATSAPP_NUMBER}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
           </div>
         </section>
       </main>
@@ -654,7 +654,7 @@ export function Portfolio() {
       <aside className={`social-dock ${socialOpen ? "open" : ""}`} aria-label="Social links" ref={socialRef}>
         <div className="social-links" id="social-links">
           <a className="social-link" href={LINKEDIN_URL} target="_blank" rel="me noreferrer" aria-label="Open Sajal's LinkedIn profile"><span>LinkedIn</span><LinkedInIcon /></a>
-          <a className="social-link" href={EMAIL_URL} target="_blank" rel="noreferrer" aria-label="Compose an email to Sajal Bajracharya in Gmail"><span>Email</span><MailIcon /></a>
+          <a className="social-link" href={EMAIL_URL} aria-label="Email Sajal Bajracharya"><span>Email</span><MailIcon /></a>
         </div>
         <button className="social-toggle" type="button" aria-label={socialOpen ? "Hide social links" : "Show social links"} aria-controls="social-links" aria-expanded={socialOpen} onClick={() => setSocialOpen((open) => !open)}><ShareIcon /></button>
       </aside>

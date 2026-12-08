@@ -2,10 +2,10 @@ export const SITE_URL = "https://www.sajalbajracharya.com.np";
 
 export const SITE_NAME = "Sajal Bajracharya";
 
-export const SITE_TITLE = "Sajal Bajracharya — Junior SEO Executive, Kathmandu";
+export const SITE_TITLE = "Sajal Bajracharya | Junior SEO Executive in Nepal";
 
 export const SITE_DESCRIPTION =
-  "Junior SEO Executive in Kathmandu, Nepal. SEO portfolio across keyword research, on-page and technical SEO, content optimization, Search Console and design.";
+  "Explore Sajal Bajracharya's SEO portfolio, case studies, technical SEO experience and graphic design work. Based in Kathmandu, Nepal.";
 
 export const OG_IMAGE_ALT =
   "Sajal Bajracharya — Junior SEO Executive in Kathmandu, Nepal";
@@ -20,7 +20,7 @@ export const LOCATION = {
 };
 
 export const EMAIL = "bajracharyasajal@gmail.com";
-export const EMAIL_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
+export const EMAIL_URL = `mailto:${EMAIL}`;
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/sajal-bajracharya-0099492b3/";
 export const WHATSAPP_NUMBER = "+977 9808115031";

@@ -168,9 +168,7 @@ export default function CvPage() {
               <h2>Contact</h2>
               <p>
                 Email{" "}
-                <a href={EMAIL_URL} target="_blank" rel="noreferrer">
-                  {EMAIL}
-                </a>
+                <a href={EMAIL_URL}>{EMAIL}</a>
                 , message on{" "}
                 <a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
                   WhatsApp ({WHATSAPP_NUMBER})

@@ -46,12 +46,7 @@ export default function DesignPage() {
           </>
         }
       >
-        <a
-          className="button button--light"
-          href={EMAIL_URL}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="button button--light" href={EMAIL_URL}>
           Request design samples ↗
         </a>
         <Link className="button" href="/work">
@@ -118,12 +113,7 @@ export default function DesignPage() {
               without permission. Selected design samples are available on
               request for hiring or collaboration.
             </p>
-            <a
-              className="button"
-              href={EMAIL_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="button" href={EMAIL_URL}>
               Request samples ↗
             </a>
           </div>

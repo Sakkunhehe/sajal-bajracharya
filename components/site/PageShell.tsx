@@ -142,9 +142,7 @@ export function PageShell({ children, current }: PageShellProps) {
           <a
             className="social-link"
             href={EMAIL_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Compose an email to Sajal Bajracharya in Gmail"
+            aria-label="Email Sajal Bajracharya"
           >
             <span>Email</span>
             <MailIcon />
