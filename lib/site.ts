@@ -23,6 +23,8 @@ export const EMAIL = "bajracharyasajal@gmail.com";
 export const EMAIL_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/sajal-bajracharya-0099492b3/";
+export const WHATSAPP_NUMBER = "+977 9808115031";
+export const WHATSAPP_URL = "https://wa.me/9779808115031";
 
 /**
  * External profiles that identify the same person.

@@ -1,4 +1,4 @@
-import { EMAIL_URL } from "@/lib/site";
+import { EMAIL_URL, WHATSAPP_URL } from "@/lib/site";
 
 export function CtaBand() {
   return (
@@ -26,6 +26,14 @@ export function CtaBand() {
               rel="noreferrer"
             >
               Email me ↗
+            </a>
+            <a
+              className="button"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              WhatsApp ↗
             </a>
             <a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>
               Download my CV ↓

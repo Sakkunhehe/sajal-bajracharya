@@ -15,6 +15,8 @@ import {
   EMAIL_URL,
   LINKEDIN_URL,
   LOCATION,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
 } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -73,6 +75,9 @@ export default function CvPage() {
               <div className="cv-contact">
                 <a href={EMAIL_URL} target="_blank" rel="noreferrer">
                   {EMAIL}
+                </a>
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
+                  WhatsApp: {WHATSAPP_NUMBER}
                 </a>
                 <span>{LOCATION.label}</span>
                 <a
@@ -165,8 +170,12 @@ export default function CvPage() {
                 Email{" "}
                 <a href={EMAIL_URL} target="_blank" rel="noreferrer">
                   {EMAIL}
-                </a>{" "}
-                or connect on{" "}
+                </a>
+                , message on{" "}
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
+                  WhatsApp ({WHATSAPP_NUMBER})
+                </a>
+                , or connect on{" "}
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"

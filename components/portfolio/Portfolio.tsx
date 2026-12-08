@@ -15,7 +15,7 @@ import {
   roles,
   skills,
 } from "@/lib/content";
-import { EMAIL, EMAIL_URL, LINKEDIN_URL } from "@/lib/site";
+import { EMAIL, EMAIL_URL, LINKEDIN_URL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -644,7 +644,7 @@ export function Portfolio() {
           <span className="section-sweep" aria-hidden="true" />
           <div className="shell contact-grid">
             <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let&apos;s build something <span>useful.</span></h2></div>
-            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I&apos;m also open to roles that combine SEO with graphic design.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL} target="_blank" rel="noreferrer">Discuss an opportunity ↗</a><a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL} target="_blank" rel="noreferrer">{EMAIL}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
+            <div><p className="contact-copy">I&apos;m open to Junior SEO Executive, SEO Executive and SEO analyst opportunities in Kathmandu, Nepal — on-site, hybrid or remote. I&apos;m also open to roles that combine SEO with graphic design.</p><div className="contact-actions"><a className="button button--light" href={EMAIL_URL} target="_blank" rel="noreferrer">Discuss an opportunity ↗</a><a className="button" href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">WhatsApp ↗</a><a className="button" href="/cv/sajal-bajracharya-cv.pdf" download>Download my CV ↓</a><a className="button" href={LINKEDIN_URL} target="_blank" rel="me noreferrer">LinkedIn ↗</a></div><div className="contact-details"><a href={EMAIL_URL} target="_blank" rel="noreferrer">{EMAIL}</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer noopener">{WHATSAPP_NUMBER}</a><span>Kathmandu, Nepal</span><Link href="/work">SEO case studies</Link></div></div>
           </div>
         </section>
       </main>
