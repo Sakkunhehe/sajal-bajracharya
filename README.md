@@ -11,6 +11,7 @@ SEO-focused portfolio for Sajal Bajracharya, a Junior SEO Executive in Kathmandu
 | `/work/[slug]` | Individual case studies |
 | `/guides` | SEO/design guides listing |
 | `/guides/[slug]` | Individual guide articles |
+| `/tools` | Browser-based SEO tools |
 | `/design` | Graphic design portfolio and design approach |
 | `/cv` | CV preview, print view, and PDF download |
 

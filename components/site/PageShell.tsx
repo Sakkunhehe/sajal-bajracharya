@@ -11,7 +11,7 @@ import { LinkedInIcon, MailIcon, ShareIcon } from "./icons";
 
 type PageShellProps = {
   children: ReactNode;
-  current?: "work" | "design" | "cv" | "guides";
+  current?: "work" | "design" | "cv" | "guides" | "tools";
 };
 
 export function PageShell({ children, current }: PageShellProps) {
@@ -51,6 +51,7 @@ export function PageShell({ children, current }: PageShellProps) {
   const isCurrent = (href: string) =>
     (current === "work" && href === "/work") ||
     (current === "guides" && href === "/guides") ||
+    (current === "tools" && href === "/tools") ||
     (current === "design" && href === "/design") ||
     (current === "cv" && href === "/cv");
 
@@ -115,6 +116,7 @@ export function PageShell({ children, current }: PageShellProps) {
           <nav className="footer-links" aria-label="Footer">
             <Link href="/work">SEO work</Link>
             <Link href="/guides">Guides</Link>
+            <Link href="/tools">Tools</Link>
             <Link href="/design">Design</Link>
             <Link href="/cv">CV</Link>
             <Link href="/#contact">Contact</Link>

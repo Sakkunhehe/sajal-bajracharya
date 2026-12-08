@@ -10,10 +10,11 @@
   - `/guides/google-search-console-guide`
   - `/guides/local-seo-link-building`
   - `/guides/visual-communication-graphic-design`
+- `/tools` page with working browser-based SEO tools (meta/snippet checker, slug generator, CTR calculator, technical SEO checklist, JSON-LD generator, robots.txt generator).
 - `lib/guides.ts` data source for guide content/metadata.
 - `guideArticleSchema` in `lib/structured-data.ts`.
 - WhatsApp contact constants in `lib/site.ts` (`WHATSAPP_NUMBER`, `WHATSAPP_URL`).
-- Audit/implementation/report docs: `AUDIT.md`, `IMPLEMENTATION_PLAN.md`, `CHANGELOG.md`, `SEO_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT_CHECKLIST.md`, `CONTENT_TODO.md`.
+- Audit/implementation/report docs: `AUDIT.md`, `IMPLEMENTATION_PLAN.md`, `CHANGELOG.md`, `SEO_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT_CHECKLIST.md`, `CONTENT_TODO.md`, `SEO_RANKING_PLAN.md`.
 
 ### Changed
 - Replaced Gmail compose email links with standard `mailto:` (`lib/site.ts`) and updated email link labels/attributes in Portfolio/PageShell/CtaBand/Design/CV.

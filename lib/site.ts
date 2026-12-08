@@ -5,7 +5,7 @@ export const SITE_NAME = "Sajal Bajracharya";
 export const SITE_TITLE = "Sajal Bajracharya | Junior SEO Executive in Nepal";
 
 export const SITE_DESCRIPTION =
-  "Explore Sajal Bajracharya's SEO portfolio, case studies, technical SEO experience and graphic design work. Based in Kathmandu, Nepal.";
+  "Sajal Bajracharya is a Junior SEO Executive in Nepal specializing in technical SEO, keyword research, on-page SEO and organic search optimization.";
 
 export const OG_IMAGE_ALT =
   "Sajal Bajracharya — Junior SEO Executive in Kathmandu, Nepal";
@@ -48,6 +48,7 @@ export const navLinks = [
   { label: "Case studies", href: "/work" },
   { label: "Experience", href: "/#experience" },
   { label: "Guides", href: "/guides" },
+  { label: "Tools", href: "/tools" },
   { label: "Design", href: "/design" },
   { label: "CV", href: "/cv" },
 ] as const;

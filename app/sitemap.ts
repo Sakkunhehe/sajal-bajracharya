@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/work", priority: 0.9 },
     { path: "/guides", priority: 0.8 },
+    { path: "/tools", priority: 0.8 },
     { path: "/design", priority: 0.8 },
     { path: "/cv", priority: 0.7 },
   ];
