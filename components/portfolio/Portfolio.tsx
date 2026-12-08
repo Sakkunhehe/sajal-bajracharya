@@ -104,6 +104,17 @@ export function Portfolio() {
           if (!cancelled) ScrollTrigger.refresh();
         }, 120);
       };
+      const scrollToHash = () => {
+        if (cancelled) return;
+        const hash = window.location.hash;
+        if (!hash) return;
+        const target = document.querySelector(hash);
+        if (target instanceof HTMLElement) {
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        }
+      };
       const onWindowLoad = () => scheduleRefresh();
       window.addEventListener("load", onWindowLoad);
       void document.fonts?.ready.then(scheduleRefresh);
@@ -118,6 +129,7 @@ export function Portfolio() {
       if (skipIntro) {
         if (loader) gsap.set(loader, { display: "none" });
         document.body.classList.remove("is-loading");
+        scrollToHash();
       } else if (loader && loaderMark && brandMark) {
         document.body.classList.add("is-loading");
         gsap.set(brandMark, { autoAlpha: 0 });
@@ -180,6 +192,7 @@ export function Portfolio() {
                 gsap.set(loader, { display: "none" });
                 document.body.classList.remove("is-loading");
                 scheduleRefresh();
+                scrollToHash();
               },
             });
           }, 1.35);
