@@ -703,6 +703,308 @@ export const guides: Guide[] = [
       { label: "SEO work", href: "/work" },
     ],
   },
+  {
+    slug: "junior-seo-executive-in-nepal",
+    title: "Junior SEO Executive in Nepal: Role, Skills, and Career Path",
+    shortTitle: "Junior SEO Executive in Nepal",
+    metaTitle: "Junior SEO Executive in Nepal: Role & Skills",
+    metaDescription:
+      "Learn what a Junior SEO Executive in Nepal does, key SEO skills to build, tools to learn, and a practical career path for beginners in Kathmandu and beyond.",
+    summary:
+      "A practical guide to the Junior SEO Executive role in Nepal: responsibilities, skills, tools, and how beginners can build a credible SEO career path.",
+    category: "SEO Career",
+    primary: true,
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 8,
+    intro: [
+      "A Junior SEO Executive in Nepal usually helps improve a website's visibility in organic search. The role is practical: researching keywords, optimizing pages, checking technical issues, supporting content, and reporting performance.",
+      "For beginners in Kathmandu and other cities, SEO can be a strong entry point into digital marketing because it combines content, data, and technical thinking. The key is to build real skills and show clear work, not just collect tool names.",
+    ],
+    sections: [
+      {
+        heading: "What a Junior SEO Executive does",
+        paragraphs: [
+          "The day-to-day work depends on the company, but most junior SEO roles focus on execution and learning. You support SEO strategy by completing tasks that improve how pages are found, understood, and measured.",
+        ],
+        bullets: [
+          "Keyword research and search-intent mapping.",
+          "On-page SEO: titles, meta descriptions, headings, internal links, and content updates.",
+          "Technical checks: indexing, crawl issues, page speed, and mobile usability.",
+          "Local SEO support: business listings, NAP consistency, and citation checks.",
+          "Reporting: tracking clicks, impressions, CTR, and average position in Google Search Console.",
+        ],
+      },
+      {
+        heading: "Skills to build first",
+        subsections: [
+          {
+            heading: "SEO fundamentals",
+            bullets: [
+              "How search engines crawl and index pages",
+              "Keyword research and intent",
+              "On-page optimization basics",
+              "Technical SEO basics",
+              "Local SEO fundamentals",
+            ],
+          },
+          {
+            heading: "Tools and data",
+            bullets: [
+              "Google Search Console and Google Analytics basics",
+              "Keyword tools (e.g., Ubersuggest)",
+              "Crawling/audit tools (e.g., Screaming Frog)",
+              "PageSpeed Insights",
+              "Excel/Google Sheets for reporting",
+            ],
+          },
+          {
+            heading: "Communication",
+            paragraphs: [
+              "SEO work needs clear communication. You should be able to explain what changed, why it changed, and how it will be measured.",
+            ],
+          },
+        ],
+        example: {
+          title: "Practical example",
+          text: "Instead of saying \"I did SEO on a blog\", explain the task: \"I researched search intent for a topic, updated the title/H2 structure, improved internal links to related pages, and monitored clicks/impressions in Search Console.\"",
+        },
+      },
+      {
+        heading: "A practical career path",
+        paragraphs: [
+          "There is no single path, but a practical progression usually looks like this:",
+        ],
+        bullets: [
+          "Learn fundamentals: how search works, keywords, on-page SEO, and technical basics.",
+          "Practice on real pages: a blog, portfolio, or demo project where you can document decisions.",
+          "Build evidence: case studies, screenshots (anonymized if needed), and before/after task documentation.",
+          "Apply for internships/junior roles: show process, not fake results.",
+          "Grow into SEO Executive/Specialist by handling strategy, deeper audits, and reporting with confidence.",
+        ],
+      },
+      {
+        heading: "How to stand out in Nepal",
+        bullets: [
+          "Build a portfolio with real process case studies and clear writing.",
+          "Learn local SEO and e-commerce SEO basics, which are relevant for many Nepali businesses.",
+          "Use Google Search Console data when available and explain what it means.",
+          "Keep your LinkedIn, CV, and portfolio consistent (same name, role, location).",
+          "Avoid claiming rankings or traffic you cannot prove.",
+        ],
+      },
+    ],
+    takeaways: [
+      "A Junior SEO Executive role is execution-focused: research, optimize, check, and report.",
+      "Strong fundamentals and clear documentation matter more than tool-name lists.",
+      "A portfolio with honest process case studies helps recruiters evaluate your skills.",
+      "Consistency across your website, CV, and LinkedIn builds trust.",
+    ],
+    relatedGuideSlugs: [
+      "keyword-research-search-intent",
+      "on-page-seo-content-optimization",
+      "google-search-console-guide",
+    ],
+    relatedPages: [
+      { label: "SEO work & case studies", href: "/work" },
+      { label: "About Sajal Bajracharya", href: "/" },
+      { label: "View CV", href: "/cv" },
+    ],
+  },
+  {
+    slug: "junior-vs-senior-seo-executive-nepal",
+    title: "Junior vs Senior SEO Executive in Nepal: Roles, Skills, and Expectations",
+    shortTitle: "Junior vs Senior SEO Executive",
+    metaTitle: "Junior vs Senior SEO Executive in Nepal",
+    metaDescription:
+      "Understand the difference between Junior and Senior SEO Executive roles in Nepal, including responsibilities, skills, and how SEO careers typically progress.",
+    summary:
+      "An informational guide comparing Junior and Senior SEO Executive roles in Nepal: responsibilities, decision-making, skills, and career progression.",
+    category: "SEO Career",
+    primary: true,
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    intro: [
+      "People often see job titles like Junior SEO Executive, SEO Executive, and Senior SEO Executive in Nepal. The titles can vary by company, but the difference usually comes down to scope, independence, and responsibility.",
+      "This guide explains typical differences so beginners know what to learn and businesses can set clearer expectations. It is informational, not a promise that any title guarantees specific results.",
+    ],
+    sections: [
+      {
+        heading: "Typical Junior SEO Executive responsibilities",
+        paragraphs: [
+          "A Junior SEO Executive usually focuses on learning and executing tasks with guidance.",
+        ],
+        bullets: [
+          "Keyword research and content brief support.",
+          "On-page updates (titles, meta descriptions, headings, internal links).",
+          "Basic technical checks and issue reporting.",
+          "Local listing/citation support.",
+          "Preparing performance reports from tools like Google Search Console.",
+        ],
+      },
+      {
+        heading: "Typical Senior SEO Executive responsibilities",
+        paragraphs: [
+          "A Senior SEO Executive usually owns strategy and prioritization more independently.",
+        ],
+        bullets: [
+          "Planning SEO strategy based on business goals and constraints.",
+          "Leading technical audits and prioritizing fixes by impact.",
+          "Designing content/topic clusters and internal linking strategy.",
+          "Mentoring junior team members and reviewing work.",
+          "Communicating trade-offs, risks, and expected outcomes clearly (without guarantees).",
+        ],
+      },
+      {
+        heading: "Skills that usually grow with seniority",
+        subsections: [
+          {
+            heading: "From execution to judgment",
+            paragraphs: [
+              "Juniors focus on doing tasks correctly. Seniors focus on choosing the right tasks and sequencing them.",
+            ],
+          },
+          {
+            heading: "From reporting to insight",
+            paragraphs: [
+              "Juniors report metrics. Seniors interpret patterns, diagnose causes, and recommend next actions.",
+            ],
+          },
+          {
+            heading: "From checklists to strategy",
+            paragraphs: [
+              "Checklists are useful, but senior roles require adapting to the site type, competition, and available resources.",
+            ],
+          },
+        ],
+        example: {
+          title: "Practical example",
+          text: "A junior may find pages with low CTR in Search Console. A senior decides which pages to prioritize, tests title/meta improvements, and connects the change to intent and business value.",
+        },
+      },
+      {
+        heading: "How to move from junior to senior",
+        bullets: [
+          "Master fundamentals (intent, on-page, technical, reporting).",
+          "Document real case studies with clear decisions and limitations.",
+          "Learn to prioritize by impact and effort.",
+          "Improve communication with developers, writers, and stakeholders.",
+          "Keep learning from real data, not only theory.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Titles vary, but senior roles usually mean more strategy, ownership, and judgment.",
+      "Juniors should focus on strong fundamentals and clean execution.",
+      "Career growth comes from evidence of good decisions, not inflated claims.",
+    ],
+    relatedGuideSlugs: [
+      "junior-seo-executive-in-nepal",
+      "technical-seo-audit",
+      "google-search-console-guide",
+    ],
+    relatedPages: [
+      { label: "SEO work & case studies", href: "/work" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  {
+    slug: "common-technical-seo-issues-nepali-websites",
+    title: "Common Technical SEO Issues on Nepali Websites (and How to Fix Them)",
+    shortTitle: "Technical SEO Issues in Nepal",
+    metaTitle: "Common Technical SEO Issues on Nepali Websites",
+    metaDescription:
+      "A practical guide to common technical SEO issues seen on Nepali websites, including indexing, speed, mobile usability, canonicals, and sitemap problems.",
+    summary:
+      "A practical checklist-style guide to common technical SEO issues on Nepali websites and how to diagnose and fix them safely.",
+    category: "Technical SEO",
+    primary: true,
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 8,
+    intro: [
+      "Many Nepali business websites struggle with technical SEO basics: pages not indexing properly, slow mobile performance, unclear canonicals, or missing metadata. These issues can limit visibility even when the content is useful.",
+      "This guide covers common issues and practical fixes. Every website is different, so test changes carefully and prioritize the pages that matter most.",
+    ],
+    sections: [
+      {
+        heading: "Indexing and crawl issues",
+        paragraphs: [
+          "If important pages are not indexed, they cannot appear in search results. Start by checking Google Search Console and the page's technical settings.",
+        ],
+        bullets: [
+          "Accidental noindex tags on important pages.",
+          "Blocked pages in robots.txt.",
+          "Broken links (404s) or redirect chains.",
+          "Missing or outdated XML sitemap.",
+          "Wrong canonical pointing to another URL.",
+        ],
+        example: {
+          title: "Practical example",
+          text: "A service page may be published but missing from the sitemap and not linked internally. Adding it to the sitemap and linking it from relevant pages can help discovery.",
+        },
+      },
+      {
+        heading: "Slow mobile performance",
+        paragraphs: [
+          "Mobile users are common in Nepal, so speed and usability matter. Slow pages can hurt user experience and make crawling less efficient.",
+        ],
+        bullets: [
+          "Large uncompressed images.",
+          "Too many scripts or heavy sliders/animations.",
+          "Layout shift from images or embeds without dimensions.",
+          "Unoptimized fonts.",
+        ],
+      },
+      {
+        heading: "On-page technical basics missing",
+        bullets: [
+          "Missing or duplicate title tags/meta descriptions.",
+          "Multiple H1s or unclear heading structure.",
+          "Thin or duplicate pages with little unique value.",
+          "Missing alt text for meaningful images.",
+          "Broken Open Graph metadata (bad social previews).",
+        ],
+      },
+      {
+        heading: "Local SEO consistency issues",
+        paragraphs: [
+          "For local businesses, technical issues often combine with inconsistent business information.",
+        ],
+        bullets: [
+          "Inconsistent NAP (name, address, phone) across site and listings.",
+          "No clear contact/location information on the website.",
+          "Separate pages targeting nearly the same local intent with duplicate content.",
+        ],
+      },
+      {
+        heading: "A safe fix order",
+        bullets: [
+          "Fix indexing blockers first (noindex, robots, canonicals, status codes).",
+          "Make sure key pages are in the sitemap and internally linked.",
+          "Improve mobile speed and layout stability.",
+          "Clean up titles/headings/metadata duplicates.",
+          "Monitor changes in Search Console before making more changes.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Most SEO gains start with fixing crawl/index and mobile usability basics.",
+      "Prioritize important pages and test changes before scaling.",
+      "Search Console is the best place to confirm indexing and performance signals.",
+    ],
+    relatedGuideSlugs: [
+      "technical-seo-audit",
+      "google-search-console-guide",
+      "local-seo-link-building",
+    ],
+    relatedPages: [
+      { label: "SEO tools", href: "/tools" },
+      { label: "SEO work & case studies", href: "/work" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
 ];
 
 export function getGuide(slug: string) {
